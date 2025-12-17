@@ -1,12 +1,37 @@
-# 📊 Hafta 1 Proje Durum Raporu (12/12 - 19/12/2025)
+# 📊 Week 1 Project Status Report (12/12 - 19/12/2025)
 
-* Organizasyonel kurulum (%100) tamamlandı (Repo, Branch Rules, Milestones).
-* İlk dokümantasyon (README, vb.) eklendi.
-* Ekip, bireysel görevlerine (Issues) başladı.
+* Organizational setup completed (Repo, Branch Rules, Milestones).
+* Initial documentation (README, etc.) added.
+* Team started working on individual tasks (Issues).
 
-Tamamlanan Başlıca İşler
-* "develop" ve "main" dallarına Pull Request zorunluluğu getirildi.
-* Proje yönetim panosu ve Milestones oluşturuldu.
+Major Completed Tasks
+* Pull Request requirement implemented for “develop” and “main” branches.
+* Project dashboard and Milestones created.
 
-* Yönetimsel hedeflere %100 ulaşıldı.
-* Kod aktivitesi hedefleri, üyelerin ilk PR'ları birleştirildikten sonra kontrol edilecektir.
+* Management goals achieved 100%.
+* Code activity goals will be reviewed after members' first PRs are merged.
+
+## Objective
+To plan the Docker and DevOps infrastructure of the project and to establish a foundation for the system architecture and automation processes.
+
+## Docker System Architecture Plan
+The project is designed to run via two main containers:
+
+### 1. PostgreSQL Database Container
+- *Purpose:* To store student information.
+- *Persistence:* Data persistence will be ensured using Docker Volumes to prevent data loss.
+- *Configuration:* Will be managed via POSTGRES\_DB, POSTGRES\_USER, and POSTGRES\_PASSWORD environment variables.
+- *Image Name:* \[sefa ercanli]/sis-project-postgres
+
+### 2. C++ Application Container
+- *Purpose:* To run the Student Information System application.
+- *Network:* Will connect to the PostgreSQL container via a Docker Network.
+- *Image Name:* \[sefa ercanli]/sis-project-app
+
+## CI/CD (GitHub Actions) Research
+- Research was conducted on compiling C++ projects using GitHub Actions.
+- *Planned Workflow:*
+  1. Checkout code
+  2. Build
+  3. Test (In upcoming weeks)
+- The goal is to automate the building of Docker images.
